@@ -1,0 +1,12 @@
+.qoder
+src
+node_modules
+.editorconfig
+.eslintignore
+.eslintrc.bak
+.prettierrc
+.travis.yml
+tsconfig.json
+tsconfig.test.json
+example/node_modules
+backup-system

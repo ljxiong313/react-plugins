@@ -1,6 +1,6 @@
 {
   "name": "@spes/react-plugins",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "Use your react component as plugins!",
   "author": "kaniel",
   "license": "MIT",

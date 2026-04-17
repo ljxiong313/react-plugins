@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2c3e50" />
+    <meta name="description" content="React Plugins Base + 子模块热插拔架构" />
+    <title>React Plugins Demo - Base + 子模块</title>
+    
+    <!-- 基础库 CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- 插件模块加载区域 -->
+    <script>
+      window.__PLUGIN_MODULES__ = window.__PLUGIN_MODULES__ || {};
+      window.__REACT_PLUGINS_BASE__ = true;
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    
+    <!-- 动态加载插件模块 -->
+    <!-- 开发时通过代理加载，生产环境通过 Nginx 或 CDN 加载 -->
+    <script src="%PUBLIC_URL%/plugins/plugin-user.js" async onerror="console.log('用户模块未部署')"></script>
+    <script src="%PUBLIC_URL%/plugins/plugin-billing.js" async onerror="console.log('账单模块未部署')"></script>
+    <script src="%PUBLIC_URL%/plugins/plugin-analytics.js" async onerror="console.log('分析模块未部署')"></script>
+    <script src="%PUBLIC_URL%/plugins/plugin-system.js" async onerror="console.log('系统模块未部署')"></script>
+  </body>
+</html>

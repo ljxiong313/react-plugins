@@ -1,0 +1,23 @@
+{
+  "name": "@demo/shared-types",
+  "version": "1.0.0",
+  "description": "共享类型定义",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "@spes/react-plugins": "file:../../.."
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "typescript": "^4.9.0"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "@spes/react-plugins": ">=0.3.0"
+  }
+}

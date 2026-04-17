@@ -1,0 +1,30 @@
+{
+  "name": "react-plugins-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "React Plugins Base + 子模块热插拔架构示例",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "clean": "npm run clean:all",
+    "clean:all": "node scripts/clean.js",
+    "build:all": "npm run build --workspaces",
+    "build:base": "cd packages/base && npm run build",
+    "build:plugins": "cd packages/plugin-user && npm run build && cd ../plugin-billing && npm run build && cd ../plugin-analytics && npm run build && cd ../plugin-system && npm run build",
+    "dev:base": "cd packages/base && npm start",
+    "dev:user": "cd packages/plugin-user && npm run dev",
+    "dev:billing": "cd packages/plugin-billing && npm run dev",
+    "dev:analytics": "cd packages/plugin-analytics && npm run dev",
+    "dev:system": "cd packages/plugin-system && npm run dev",
+    "serve": "cd packages/base && npm run serve",
+    "deploy:plugins": "node scripts/deploy-plugins.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
